@@ -5,7 +5,10 @@ const boton = document.getElementById('agregarComidaBtn');
 
 boton.addEventListener('click', 'agregarComida')
 function agregarComida() {
-  const comida = input.value;
+  const comida = input.value.trim();
+  if (comida === ""){
+    return;
+  }
 }
 // 2. Traemos los datos de tu archivo JSON
 fetch('./data/comidas.json')
@@ -14,11 +17,7 @@ fetch('./data/comidas.json')
     
     // 3. Recorremos la lista de comidas una por una
     comidas.forEach(comida => {
-      
-    });
-
-  });
-      // Creamos una etiqueta <div> vacía en la memoria de la computadora
+         // Creamos una etiqueta <div> vacía en la memoria de la computadora
       const tarjeta = document.createElement('div');
       
       // Extraemos los textos de la comida y los unimos con un guion
@@ -26,3 +25,7 @@ fetch('./data/comidas.json')
       
       // Metemos ese <div> adentro de tu <main id="comidaContainer"> para que se vea en pantalla
       contenedor.appendChild(tarjeta); 
+   
+    });
+
+  });
