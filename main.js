@@ -3,12 +3,16 @@ const contenedor = document.getElementById('comidaContainer');
 const input = document.getElementById('nuevaComidaInput');
 const boton = document.getElementById('agregarComidaBtn');
 
-boton.addEventListener('click', 'agregarComida')
+boton.addEventListener('click', agregarComida)
 function agregarComida() {
   const comida = input.value.trim();
   if (comida === ""){
     return;
   }
+    const tarjeta = document.createElement('div');
+    tarjeta.textContent = comida;
+    contenedor.appendChild(tarjeta);
+    input.value = ""
 }
 // 2. Traemos los datos de tu archivo JSON
 fetch('./data/comidas.json')
